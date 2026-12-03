@@ -1,83 +1,137 @@
-# Khata Agent (Udhaar Edition) 📒
+# Khata Agent — AI-Powered Digital Khata 🇵🇰
 
-An AI-powered digital khata application tailored for small kiryana store owners in Pakistan. Built for Google DevFest Buildathon.
+**An AI-powered digital ledger for small kiryana shop owners in Pakistan.**
 
----
+Khata Agent helps shopkeepers manage customer credit (udhaar), record payments, understand transactions through natural language, and send payment reminders through WhatsApp.
 
-## 🏗️ Technology Stack
+**Built for the Google DevFest Buildathon.**
 
-- **Frontend**: Vanilla HTML5, CSS3, JavaScript (No frameworks)
-- **Backend**: Netlify Functions (Serverless Node.js)
-- **Database**: Netlify Blobs (Key-value store)
-- **AI Engine**: Google Gemini API
-- **Deployment & Hosting**: Netlify
+## 🚀 Live Demo
 
----
+- **Live Application:** https://khata-agent-nine.vercel.app
+- **GitHub Repository:** https://github.com/Fkyou197/khata-agent-buildathon
+
+## 💡 The Problem
+
+Many small shopkeepers in Pakistan still maintain customer credit records in paper notebooks. Managing outstanding balances, tracking payments, and remembering customer dues can be difficult and time-consuming.
+
+Khata Agent brings this process into a digital ledger with AI-powered interaction designed around Urdu, Roman Urdu, and English.
+
+## ✨ Key Features
+
+- **Digital Khata Management:** Register customers, manage their profiles, and maintain individual transaction histories.
+- **AI-Powered Transactions:** Use natural language in Urdu, Roman Urdu, or English to describe udhaar and payment transactions.
+- **Smart Customer Matching:** Identifies customers and handles ambiguous names by asking for clarification.
+- **Transaction Confirmation:** AI generates a transaction draft for review before saving.
+- **Voice Input:** Speak commands using browser speech recognition.
+- **Balance Inquiries:** Ask about a customer's outstanding balance using natural language.
+- **WhatsApp Payment Reminders:** Generate personalized Roman Urdu reminders and open WhatsApp for manual sending.
+- **Dashboard Analytics:** View customer records and outstanding balance information.
+- **Ledger Integrity:** Uses PostgreSQL transactions and safeguards against duplicate transaction submissions.
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Node.js serverless API handlers |
+| AI Engine | Google Gemini API |
+| Database | Neon PostgreSQL |
+| Database Driver | Neon Serverless |
+| Deployment | Vercel |
+| Voice Input | Web Speech API |
+| WhatsApp Integration | WhatsApp Click-to-Chat |
+
+## 🧠 How the AI Works
+
+1. The shopkeeper enters or speaks a command.
+2. The command is sent securely to the backend.
+3. Google Gemini interprets the request and extracts the transaction details.
+4. The backend checks the customer against the database.
+5. The application displays a transaction draft.
+6. The shopkeeper reviews and confirms the transaction.
+7. The backend saves the confirmed transaction to PostgreSQL.
+
+AI interpretation does not directly modify the ledger. Transactions require explicit user confirmation.
 
 ## 📁 Project Structure
 
 ```text
-khata-agent/
-├── .env.example              # Environment variables template (API keys)
-├── netlify.toml              # Netlify build and routing configuration
-├── package.json              # Project metadata & backend dependencies
-├── README.md                 # Project documentation & local setup instructions
-│
-├── public/                   # Frontend assets served by Netlify
-│   ├── index.html            # Main ledger UI entry point
+khata-agent-buildathon/
+├── api/
+│   └── [...path].js
+├── db/
+│   ├── init.js
+│   └── schema.sql
+├── netlify/
+│   ├── functions/
+│   │   ├── customer.js
+│   │   ├── customers.js
+│   │   ├── health.js
+│   │   ├── parse-command.js
+│   │   └── transactions.js
+│   └── utils/
+│       └── db.js
+├── public/
+│   ├── index.html
 │   ├── css/
-│   │   └── style.css         # Responsive styling for kiryana shop workflow
-│   ├── js/
-│   │   ├── api.js            # Reusable API fetch helper for backend endpoints
-│   │   ├── ui.js             # Reusable UI rendering and update helpers
-│   │   └── app.js            # Main frontend application logic and event handlers
-│   └── assets/               # Static images and icons
-│
-└── netlify/                  # Serverless backend and database utilities
-    ├── functions/
-    │   └── health.js         # Backend healthcheck endpoint
-    └── utils/
-        └── db.js             # Netlify Blobs database connector stub
+│   └── js/
+│       ├── api.js
+│       ├── app.js
+│       ├── ui.js
+│       └── voice.js
+├── tests/
+├── vercel/
+│   └── adapter.js
+├── .env.example
+├── .gitignore
+├── package.json
+└── vercel.json
 ```
 
----
+## ⚙️ Environment Variables
 
-## 📋 File Descriptions
+The application requires these environment variables:
 
-| File / Folder | Purpose |
-| :--- | :--- |
-| `public/index.html` | Clean, accessible dashboard showing stats (total customers, udhaar due) and khata entry panel. |
-| `public/css/style.css` | Minimalist responsive CSS tailored for Kiryana dashboard with Urdu font support. |
-| `public/js/api.js` | Modular HTTP client targeting `/.netlify/functions/*` endpoints. |
-| `public/js/ui.js` | Helper functions for UI rendering, alerts, and dynamic stats updates. |
-| `public/js/app.js` | Frontend controller that wires UI events and initializes the application. |
-| `netlify/functions/` | Holds serverless functions (e.g. `health.js`, and future AI/khata functions). |
-| `netlify/utils/db.js` | Reusable database access module for Netlify Blobs. |
-| `netlify.toml` | Directs Netlify on public directory publishing and serverless functions location. |
-| `.env.example` | Template to configure `GEMINI_API_KEY` safely without hardcoding secrets. |
+```env
+DATABASE_URL=your_neon_database_connection_string
+GEMINI_API_KEY=your_google_gemini_api_key
+```
 
----
+Keep these credentials private. Never commit your actual `.env` file to GitHub.
 
-## 🚀 How to Run Locally
+## 🗄️ Database Setup
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or newer recommended)
-- Netlify CLI (recommended for full local serverless & Blobs simulation)
+1. Create a PostgreSQL database using Neon.
+2. Configure the `DATABASE_URL` environment variable.
+3. Install project dependencies using `npm install`.
+4. Initialize the database schema using:
 
-### Option 1: Full Serverless Environment (Recommended)
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the local Netlify dev server:
-   ```bash
-   npx netlify dev
-   ```
-   This serves the frontend at `http://localhost:8888` and automatically mounts your Netlify functions at `http://localhost:8888/.netlify/functions/`.
-
-### Option 2: Frontend-Only Quick Preview
-You can serve the static frontend using any simple static HTTP server:
 ```bash
-npx serve public
+npm run db:init
 ```
-Or open `public/index.html` directly in your browser.
+
+## ☁️ Deployment
+
+The application is deployed on Vercel.
+
+Deployment configuration is provided through `vercel.json`. The Vercel API adapter connects the serverless API routes to the existing backend handlers.
+
+Configure `DATABASE_URL` and `GEMINI_API_KEY` in the Vercel project environment settings before deployment.
+
+## 🔒 Security Notes
+
+- API credentials are stored in environment variables.
+- Gemini API calls are handled on the backend.
+- Transactions require explicit confirmation.
+- Duplicate transaction submissions are guarded through idempotency checks.
+
+**Note:** This buildathon project is a prototype. Authentication and multi-user data isolation are not yet implemented. Use test data rather than real customer financial information.
+
+## 🎯 Project Goal
+
+To make digital bookkeeping simpler and more accessible for small shopkeepers in Pakistan by combining traditional khata workflows with AI-powered natural language interaction.
+
+---
+
+**Khata Agent — Making digital bookkeeping easier, one transaction at a time.**
