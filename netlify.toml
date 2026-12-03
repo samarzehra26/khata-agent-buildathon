@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_OPTIONS = "--use-system-ca"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

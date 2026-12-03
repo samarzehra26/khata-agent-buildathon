@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khata Agent (Udhaar Edition) - Kiryana Digital Ledger</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+  <div class="dashboard-layout">
+    <!-- Mobile Menu Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- A. Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+              <path d="M6 6h10"/>
+              <path d="M6 10h10"/>
+              <path d="M6 14h6"/>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1 class="brand-title">Khata Agent</h1>
+            <span class="brand-tag">Udhaar Edition</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-category">Main Menu</p>
+        <ul class="nav-list">
+          <li>
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="9" x="3" y="3" rx="1"/>
+                  <rect width="7" height="5" x="14" y="3" rx="1"/>
+                  <rect width="7" height="9" x="14" y="12" rx="1"/>
+                  <rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+              </span>
+              <span class="nav-label">Dashboard</span>
+              <span class="nav-badge">Live</span>
+            </a>
+          </li>
+          <li>
+            <a href="#customers" class="nav-item" data-section="customers">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span class="nav-label">Customers (گاہک)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#transactions" class="nav-item" data-section="transactions">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/>
+                </svg>
+              </span>
+              <span class="nav-label">Transactions (لین دین)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#reminders" class="nav-item" data-section="reminders">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+              </span>
+              <span class="nav-label">Reminders (پیغامات)</span>
+              <span class="nav-badge alert">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#settings" class="nav-item" data-section="settings">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </span>
+              <span class="nav-label">Settings (سیٹنگز)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="store-mini-badge">
+          <div class="status-indicator online"></div>
+          <span>Kiryanah Cloud Sync Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- B. Top Navigation Bar -->
+      <header class="top-nav">
+        <div class="nav-left">
+          <button id="mobile-menu-toggle" class="btn-icon mobile-only" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <div class="greeting-area">
+            <div class="greeting-row">
+              <h2 class="welcome-text">Assalam-o-Alaikum!</h2>
+              <span class="urdu-greeting">اسلام و علیکم</span>
+            </div>
+            <p class="store-name">
+              <span class="store-pin">📍</span>
+              <span id="display-store-name">My Kiryana Store</span> &bull; <span class="store-sub">G-9 Markaz, Islamabad</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <div class="quick-status-chip">
+            <span class="status-dot"></span>
+            <span>Ledger Auto-Backed Up</span>
+          </div>
+          
+          <div class="user-profile">
+            <div class="avatar" title="Shopkeeper Profile">
+              <span>MK</span>
+            </div>
+            <div class="user-info">
+              <span class="user-name">Muhammad Tariq</span>
+              <span class="user-role">Owner / دکاندار</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content -->
+      <main class="page-content" id="main-content">
+        <!-- Toast Notification Area -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+        <!-- Section: Dashboard (Default View) -->
+        <div id="section-dashboard" class="content-section active">
+          <!-- C. Overview Statistics Cards -->
+          <section class="metrics-grid">
+            <!-- 1. Total Customers -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Total Customers</span>
+                <div class="metric-icon blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <h3 class="metric-value" id="stat-total-customers">--</h3>
+                <div class="metric-footer">
+                  <span class="trend positive" id="stat-total-cust-sub">All registered accounts</span>
+                  <span class="urdu-sub">کل کھاتہ دار</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Total Udhaar Due -->
+            <div class="metric-card highlight-card">
+              <div class="metric-header">
+                <span class="metric-title">Total Udhaar Due</span>
+                <div class="metric-icon red">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" x2="12" y1="2" y2="22"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <h3 class="metric-value udhaar-red" id="stat-total-udhaar">Rs. 0</h3>
+                <div class="metric-footer">
+                  <span class="trend negative" id="stat-total-udhaar-sub">Pending Recovery</span>
+                  <span class="urdu-sub">کل بقایا ادھار</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Payments Received -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Payments Received</span>
+                <div class="metric-icon green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <h3 class="metric-value green-text" id="stat-payments-received">Rs. 0</h3>
+                <div class="metric-footer">
+                  <span class="trend positive" id="stat-payments-sub">0 payments logged</span>
+                  <span class="urdu-sub">وصول شدہ رقم</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Active Khata Accounts -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Active Khata</span>
+                <div class="metric-icon amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <h3 class="metric-value amber-text" id="stat-active-khata">0</h3>
+                <div class="metric-footer">
+                  <span class="trend warning" id="stat-active-sub">Accounts with due balance</span>
+                  <span class="urdu-sub">سرگرم کھاتے</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Interactive Split: AI Assistant & Recent Customers -->
+          <div class="content-columns">
+            <!-- Left Primary Column: Recent Customers Table -->
+            <div class="content-card customers-card">
+              <div class="card-top-bar">
+                <div>
+                  <h3 class="card-heading">Recent Customers (کھاتہ دار گاہک)</h3>
+                  <p class="card-caption">Manage balances, record deposits, or send payment reminders via WhatsApp</p>
+                </div>
+                <div class="card-actions">
+                  <div class="search-input-wrap">
+                    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"/>
+                      <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="customer-search-input" class="table-search" placeholder="Search customer or phone...">
+                  </div>
+                  <button id="btn-quick-add" class="btn btn-outline" type="button">+ Add</button>
+                </div>
+              </div>
+
+              <div class="table-container">
+                <table class="data-table" id="customers-table">
+                  <thead>
+                    <tr>
+                      <th>Customer Name</th>
+                      <th>Phone Number</th>
+                      <th>Outstanding Balance</th>
+                      <th>Last Transaction</th>
+                      <th>Payment Status</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-table-body">
+                    <!-- Populated dynamically by UI.renderCustomers() -->
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-bottom-bar">
+                <span class="table-footnote" id="customers-count-label">Showing 5 active customers</span>
+                <a href="#customers" class="link-more" data-section="customers">View All Ledger &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Right Column: E. AI Assistant Panel -->
+            <div class="content-card ai-assistant-card">
+              <div class="ai-card-header">
+                <div class="ai-brand-badge">
+                  <span class="sparkle-icon">✨</span>
+                  <div>
+                    <h3 class="ai-card-title">Khata AI Assistant</h3>
+                    <span class="ai-card-sub">Gemini 2.5 Kiryana Agent</span>
+                  </div>
+                </div>
+                <div class="ai-header-controls">
+                  <!-- Stop Speaking Button (visible while TTS is active) -->
+                  <button type="button" class="btn-tts-control btn-tts-stop" id="btn-voice-stop" aria-label="Stop speech (بولنا بند کریں)" title="Stop speech" style="display: none;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="5" y="5" width="14" height="14" rx="2" />
+                    </svg>
+                    <span class="tts-btn-label">Stop</span>
+                  </button>
+
+                  <!-- Mute / Unmute Toggle Button -->
+                  <button type="button" class="btn-tts-control" id="btn-voice-mute" aria-label="Toggle spoken voice responses (آواز بند یا چالو کریں)" title="Voice Output: Enabled (Click to Mute)">
+                    <span class="tts-icon-wrap" id="tts-speaker-icon">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                      </svg>
+                    </span>
+                    <span class="tts-btn-label" id="tts-mute-label">Voice: On</span>
+                  </button>
+
+                  <span class="ai-status-pill">Ready</span>
+                </div>
+              </div>
+
+              <!-- Conversational History / Activity Box -->
+              <div class="ai-chat-thread" id="ai-chat-thread">
+                <div class="ai-bubble incoming">
+                  <div class="bubble-avatar">🤖</div>
+                  <div class="bubble-content">
+                    <p><strong>Assalam-o-Alaikum!</strong> Main aapka Khata Agent hoon. Koi bhi udhaar ya wasooli roman Urdu ya aam zuban mein likhein, main khud khatay mein darj kar doonga.</p>
+                    <span class="bubble-time">Just now</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Example Prompts Suggestions -->
+              <div class="ai-suggestions-box">
+                <span class="suggestions-title">💡 Jaldi karne ke liye click karein (Quick Prompts):</span>
+                <div class="suggestions-list">
+                  <button type="button" class="suggestion-chip" data-prompt="Tariq ke naam 1450 ka udhaar likho.">
+                    <span>"Tariq ke naam 1450 ka udhaar likho."</span>
+                  </button>
+                  <button type="button" class="suggestion-chip" data-prompt="Ahmed ne 500 rupay wapis kar diye.">
+                    <span>"Ahmed ne 500 rupay wapis kar diye."</span>
+                  </button>
+                  <button type="button" class="suggestion-chip" data-prompt="Kis customer ka sab se zyada udhaar hai?">
+                    <span>"Kis customer ka sab se zyada udhaar hai?"</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Conversational Input Form -->
+              <form class="ai-input-form" id="ai-input-form">
+                <div class="ai-input-bar">
+                  <button type="button" class="btn-mic" id="btn-voice-input" aria-label="Start voice recording (اردو آواز ریکارڈ کریں)" title="Voice Input: Urdu / Roman Urdu / English">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                      <line x1="12" x2="12" y1="19" y2="22"/>
+                    </svg>
+                  </button>
+                  <input 
+                    type="text" 
+                    id="ai-user-input" 
+                    class="ai-text-field" 
+                    placeholder="Apne khatay mein kya likhna hai?" 
+                    autocomplete="off"
+                  />
+                  <button type="submit" class="btn-send" id="btn-ai-submit" title="Send message to Khata Agent">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"/>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="input-helper-note">
+                  <span>Press <strong>Enter</strong> to test sample AI response</span>
+                  <span class="urdu-micro-tip">اردو یا رومن اردو میں لکھیں</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Placeholders for remaining sidebar navs -->
+        <div id="section-customers" class="content-section">
+          <div class="section-placeholder-box">
+            <div class="placeholder-icon">👥</div>
+            <h3>Customers Directory (مکمل گاہک فہرست)</h3>
+            <p>Full khata records, transaction histories, credit limit controls and customer accounts.</p>
+            <button class="btn btn-primary" onclick="UI.switchSection('dashboard')">&larr; Return to Dashboard</button>
+          </div>
+        </div>
+
+        <div id="section-transactions" class="content-section">
+          <div class="content-card">
+            <div class="card-top-bar">
+              <div>
+                <h3 class="card-heading">All Transactions Journal (تمام لین دین)</h3>
+                <p class="card-caption">Chronological ledger journal of all customer debits and cash installments</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline" id="btn-refresh-transactions">⟳ Refresh Journal</button>
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="data-table" id="all-transactions-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Customer Name</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="all-transactions-table-body">
+                  <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                      Loading transactions journal...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-reminders" class="content-section">
+          <div class="section-placeholder-box">
+            <div class="placeholder-icon">🔔</div>
+            <h3>Payment Reminders &amp; WhatsApp (تقاضے اور پیغامات)</h3>
+            <p>One-click automated polite payment reminder generator with WhatsApp direct link dispatch.</p>
+            <button class="btn btn-primary" onclick="UI.switchSection('dashboard')">&larr; Return to Dashboard</button>
+          </div>
+        </div>
+
+        <div id="section-settings" class="content-section">
+          <div class="section-placeholder-box">
+            <div class="placeholder-icon">⚙️</div>
+            <h3>Store Settings (دکان کی ترتیبات)</h3>
+            <p>Configure store name, default currency, phone number, and Gemini API keys securely.</p>
+            <button class="btn btn-primary" onclick="UI.switchSection('dashboard')">&larr; Return to Dashboard</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 1: Add New Customer -->
+  <div id="modal-add-customer" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <span>Add New Customer</span>
+          <span class="urdu-tag">(نیا کھاتہ دار)</span>
+        </h3>
+        <button type="button" class="btn-close" id="btn-close-add-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-add-customer">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="add-cust-name">
+              <span>Customer Name (English) *</span>
+              <span class="urdu-label">گاہک کا نام</span>
+            </label>
+            <input type="text" id="add-cust-name" class="form-input" placeholder="e.g. Muhammad Tariq" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add-cust-urdu-name">
+              <span>Customer Name (Urdu - Optional)</span>
+              <span class="urdu-label">اردو نام</span>
+            </label>
+            <input type="text" id="add-cust-urdu-name" class="form-input" placeholder="مثال: محمد طارق" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add-cust-phone">
+              <span>Phone Number (Optional)</span>
+              <span class="urdu-label">موبائل نمبر</span>
+            </label>
+            <input type="tel" id="add-cust-phone" class="form-input" placeholder="0300-1234567" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add-cust-opening-balance">
+              <span>Opening Udhaar Balance (Rs. - Optional)</span>
+              <span class="urdu-label">پہلے سے بقایا ادھار</span>
+            </label>
+            <input type="number" step="0.01" min="0" id="add-cust-opening-balance" class="form-input" placeholder="0.00" />
+            <small style="color: var(--text-muted); font-size: 0.78rem;">Leave 0 if there is no previous pending udhaar.</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-add-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-add-customer">Save Customer (کھاتہ بنائیں)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Customer Ledger & Record Transaction -->
+  <div id="modal-customer-ledger" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <span>Customer Khata Ledger</span>
+          <span class="urdu-tag">(گاہک کھاتہ اور لین دین)</span>
+        </h3>
+        <button type="button" class="btn-close" id="btn-close-ledger-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Customer Banner -->
+        <div class="ledger-hero-banner">
+          <div>
+            <div class="ledger-customer-name" id="ledger-cust-name">--</div>
+            <div class="ledger-customer-phone" id="ledger-cust-phone">--</div>
+          </div>
+          <div class="ledger-banner-actions">
+            <div class="ledger-balance-box">
+              <div class="label">Current Balance (کل بقایا)</div>
+              <div class="val udhaar-red" id="ledger-cust-balance">Rs. 0.00</div>
+            </div>
+            <button type="button" class="btn btn-whatsapp" id="btn-whatsapp-reminder" title="Send WhatsApp Payment Reminder (واٹس ایپ پر بقایا کا میسج بھیجیں)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
+              <span>Send WhatsApp Reminder</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Transaction Recording Form -->
+        <form id="form-record-transaction">
+          <input type="hidden" id="ledger-cust-id" value="" />
+          
+          <div class="form-group">
+            <label class="form-label">
+              <span>Transaction Type (لین دین کی قسم) *</span>
+            </label>
+            <div class="type-toggle-group">
+              <button type="button" class="type-toggle-btn selected-udhaar" id="btn-select-udhaar">
+                <span class="en-text">+ Udhaar (ادھار دیا)</span>
+                <span class="ur-text">گاہک نے ادھار سامان لیا</span>
+              </button>
+              <button type="button" class="type-toggle-btn" id="btn-select-payment">
+                <span class="en-text">- Payment (وصولی لی)</span>
+                <span class="ur-text">گاہک نے رقم واپس کی</span>
+              </button>
+            </div>
+            <input type="hidden" id="tx-type-input" value="udhaar" />
+          </div>
+
+          <div class="form-group" style="margin-top: 0.75rem;">
+            <label class="form-label" for="tx-amount-input">
+              <span>Amount in PKR (رقم) *</span>
+              <span class="urdu-label">روپے</span>
+            </label>
+            <input type="number" step="0.01" min="0.01" id="tx-amount-input" class="form-input" placeholder="e.g. 500" required autocomplete="off" />
+          </div>
+
+          <div class="form-group" style="margin-top: 0.75rem;">
+            <label class="form-label" for="tx-desc-input">
+              <span>Item Description / Note (سامان کی تفصیل)</span>
+              <span class="urdu-label">تفصیل</span>
+            </label>
+            <input type="text" id="tx-desc-input" class="form-input" placeholder="e.g. 2x Cooking oil, 1kg Dal Chana" autocomplete="off" />
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" id="btn-submit-tx">Record Entry (لین دین درج کریں)</button>
+          </div>
+        </form>
+
+        <!-- Chronological Transaction History Table -->
+        <div class="ledger-history-box">
+          <div class="ledger-history-header">Recent Transaction History (سابقہ لین دین)</div>
+          <div class="ledger-table-wrap">
+            <table class="data-table" style="font-size: 0.85rem;">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-history-table-body">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1rem;">
+                    No transactions yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-done-ledger-modal">Done / Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

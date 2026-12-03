@@ -1,0 +1,17 @@
+{
+  "name": "khata-agent",
+  "version": "1.0.0",
+  "description": "AI-powered digital khata application for small kiryana shop owners in Pakistan (Udhaar Edition).",
+  "scripts": {
+    "start": "node --use-system-ca ./node_modules/netlify-cli/bin/run.js dev --internal-disable-edge-functions",
+    "db:init": "node --env-file=.env db/init.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@netlify/blobs": "^8.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.22.0"
+  }
+}
