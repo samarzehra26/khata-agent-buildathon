@@ -379,13 +379,58 @@
           </div>
         </div>
 
-        <!-- Section Placeholders for remaining sidebar navs -->
+        <!-- Section Customers: Full Customers Directory -->
         <div id="section-customers" class="content-section">
-          <div class="section-placeholder-box">
-            <div class="placeholder-icon">👥</div>
-            <h3>Customers Directory (مکمل گاہک فہرست)</h3>
-            <p>Full khata records, transaction histories, credit limit controls and customer accounts.</p>
-            <button class="btn btn-primary" onclick="UI.switchSection('dashboard')">&larr; Return to Dashboard</button>
+          <div class="content-card">
+            <div class="card-top-bar">
+              <div>
+                <h3 class="card-heading">Customers Directory (گاہکوں کی ڈائریکٹری)</h3>
+                <p class="card-caption">Complete khata register, balances, settlement tracking, and WhatsApp payment reminders</p>
+              </div>
+              <div class="card-actions">
+                <div class="search-input-wrap">
+                  <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input type="text" id="directory-customer-search-input" class="table-search" placeholder="Search name or phone..." style="min-width: 200px;">
+                </div>
+                <div class="filter-btn-group" role="group" aria-label="Filter customers by status" style="display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;">
+                  <button type="button" class="btn-action-small active-filter-tab" id="filter-cust-all" style="border: none; border-radius: 0; padding: 0.45rem 0.8rem; font-weight: 600; background: var(--primary-light); color: var(--primary);">All</button>
+                  <button type="button" class="btn-action-small" id="filter-cust-active" style="border: none; border-left: 1px solid var(--border); border-radius: 0; padding: 0.45rem 0.8rem;">Active Udhaar</button>
+                  <button type="button" class="btn-action-small" id="filter-cust-settled" style="border: none; border-left: 1px solid var(--border); border-radius: 0; padding: 0.45rem 0.8rem;">Settled</button>
+                </div>
+                <button type="button" class="btn btn-outline" id="btn-directory-refresh" title="Refresh customers list">⟳ Refresh</button>
+                <button type="button" class="btn btn-primary" id="btn-directory-add-customer">+ Add Customer</button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table" id="directory-customers-table">
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Phone Number</th>
+                    <th>Current Balance</th>
+                    <th>Status</th>
+                    <th>Last Activity</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="directory-customers-table-body">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+                      Loading customers directory...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card-bottom-bar">
+              <span class="table-footnote" id="directory-customers-count-label">Showing 0 customer records</span>
+              <button type="button" class="link-more" style="background: none; border: none; cursor: pointer; padding: 0;" onclick="UI.switchSection('dashboard')">&larr; Return to Dashboard</button>
+            </div>
           </div>
         </div>
 

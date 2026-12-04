@@ -35,6 +35,16 @@ async function loadDashboardData() {
         </tr>
       `;
     }
+    const tbodyDir = document.getElementById('directory-customers-table-body');
+    if (tbodyDir) {
+      tbodyDir.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 2.5rem 1rem; color: var(--danger);">
+            ⚠️ Error connecting to database: ${UI.escapeHtml(error.message)}
+          </td>
+        </tr>
+      `;
+    }
   }
 }
 
@@ -295,7 +305,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. Global Keyboard Listener (Escape closes any open modal)
+  // 8. Customers Directory Controls & Filtering
+  const dirSearchInput = document.getElementById('directory-customer-search-input');
+  const btnDirRefresh = document.getElementById('btn-directory-refresh');
+  const btnDirAddCustomer = document.getElementById('btn-directory-add-customer');
+  const filterBtnAll = document.getElementById('filter-cust-all');
+  const filterBtnActive = document.getElementById('filter-cust-active');
+  const filterBtnSettled = document.getElementById('filter-cust-settled');
+
+  let activeDirectoryStatus = 'all';
+
+  function updateDirectoryFilters() {
+    const q = dirSearchInput ? dirSearchInput.value : '';
+    UI.filterCustomersDirectory(q, activeDirectoryStatus);
+  }
+
+  function setDirectoryStatusTab(selectedStatus) {
+    activeDirectoryStatus = selectedStatus;
+    const filterTabs = [
+      { btn: filterBtnAll, status: 'all' },
+      { btn: filterBtnActive, status: 'active' },
+      { btn: filterBtnSettled, status: 'settled' }
+    ];
+
+    filterTabs.forEach(tab => {
+      if (!tab.btn) return;
+      if (tab.status === selectedStatus) {
+        tab.btn.classList.add('active-filter-tab');
+        tab.btn.style.background = 'var(--primary-light)';
+        tab.btn.style.color = 'var(--primary)';
+        tab.btn.style.fontWeight = '600';
+      } else {
+        tab.btn.classList.remove('active-filter-tab');
+        tab.btn.style.background = 'var(--bg-surface)';
+        tab.btn.style.color = 'var(--text-secondary)';
+        tab.btn.style.fontWeight = '500';
+      }
+    });
+
+    updateDirectoryFilters();
+  }
+
+  if (dirSearchInput) {
+    dirSearchInput.addEventListener('input', () => {
+      updateDirectoryFilters();
+    });
+  }
+
+  if (filterBtnAll) {
+    filterBtnAll.addEventListener('click', () => setDirectoryStatusTab('all'));
+  }
+
+  if (filterBtnActive) {
+    filterBtnActive.addEventListener('click', () => setDirectoryStatusTab('active'));
+  }
+
+  if (filterBtnSettled) {
+    filterBtnSettled.addEventListener('click', () => setDirectoryStatusTab('settled'));
+  }
+
+  if (btnDirAddCustomer) {
+    btnDirAddCustomer.addEventListener('click', () => {
+      UI.openAddCustomerModal();
+    });
+  }
+
+  if (btnDirRefresh) {
+    btnDirRefresh.addEventListener('click', async () => {
+      btnDirRefresh.disabled = true;
+      btnDirRefresh.textContent = '⟳ Syncing...';
+      try {
+        await loadDashboardData();
+        updateDirectoryFilters();
+        UI.showToast('Customers directory updated.', 'info');
+      } catch (err) {
+        UI.showToast('Failed to refresh customers: ' + err.message, 'warning');
+      } finally {
+        btnDirRefresh.disabled = false;
+        btnDirRefresh.textContent = '⟳ Refresh';
+      }
+    });
+  }
+
+  // 9. Global Keyboard Listener (Escape closes any open modal)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       UI.closeAddCustomerModal();

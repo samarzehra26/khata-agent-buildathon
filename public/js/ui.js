@@ -120,15 +120,16 @@ const UI = {
   renderCustomers(customers = []) {
     this.customers = customers || [];
     this._renderCustomerRows(this.customers);
+    this.renderCustomersDirectory(this.customers);
   },
 
   /**
    * Internal customer row renderer
    * @private
    */
-  _renderCustomerRows(customers) {
-    const tbody = document.getElementById('customers-table-body');
-    const countLabel = document.getElementById('customers-count-label');
+  _renderCustomerRows(customers, tbodyId = 'customers-table-body', countLabelId = 'customers-count-label') {
+    const tbody = document.getElementById(tbodyId);
+    const countLabel = document.getElementById(countLabelId);
     if (!tbody) return;
 
     if (!customers || customers.length === 0) {
@@ -170,12 +171,12 @@ const UI = {
             </span>
           </td>
           <td>
-            <span class="time-ago">${lastActivity}</span>
-          </td>
-          <td>
             <span class="status-pill ${statusClass}">
               ${statusLabel}
             </span>
+          </td>
+          <td>
+            <span class="time-ago">${lastActivity}</span>
           </td>
           <td class="text-right">
             <div class="row-actions-group">
@@ -184,7 +185,7 @@ const UI = {
                 <span>WhatsApp</span>
               </button>
               <button type="button" class="btn-action-small" onclick="UI.openCustomerLedger('${cust.id}')">
-                Details
+                Ledger
               </button>
             </div>
           </td>
@@ -198,7 +199,7 @@ const UI = {
   },
 
   /**
-   * Filter customer list based on query
+   * Filter customer list based on query (Dashboard search)
    * @param {string} query
    */
   filterCustomers(query = '') {
@@ -216,6 +217,44 @@ const UI = {
     });
 
     this._renderCustomerRows(filtered);
+  },
+
+  /**
+   * Render Customers Directory section
+   * @param {Array} customers
+   */
+  renderCustomersDirectory(customers = null) {
+    const list = customers !== null ? customers : (this.customers || []);
+    this._renderCustomerRows(list, 'directory-customers-table-body', 'directory-customers-count-label');
+  },
+
+  /**
+   * Filter Customers Directory by search query and status filter
+   * @param {string} query
+   * @param {string} statusFilter 'all' | 'active' | 'settled'
+   */
+  filterCustomersDirectory(query = '', statusFilter = 'all') {
+    const q = (query || '').trim().toLowerCase();
+    let filtered = this.customers || [];
+
+    // Filter by status if specified
+    if (statusFilter === 'active') {
+      filtered = filtered.filter(c => (Number(c.balance) || 0) > 0);
+    } else if (statusFilter === 'settled') {
+      filtered = filtered.filter(c => (Number(c.balance) || 0) <= 0);
+    }
+
+    // Filter by search query (name, phone, urdu name)
+    if (q) {
+      filtered = filtered.filter(c => {
+        const nameMatch = (c.name || '').toLowerCase().includes(q);
+        const phoneMatch = (c.phone || '').toLowerCase().includes(q);
+        const urduMatch = (c.urdu_name || c.urduName || '').includes(q);
+        return nameMatch || phoneMatch || urduMatch;
+      });
+    }
+
+    this._renderCustomerRows(filtered, 'directory-customers-table-body', 'directory-customers-count-label');
   },
 
   /**
